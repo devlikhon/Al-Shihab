@@ -1,0 +1,327 @@
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaMapMarkerAlt,
+  FaWhatsapp,
+} from "react-icons/fa";
+
+const CALL = "tel:+971506138798";
+const ext = { target: "_blank", rel: "noopener noreferrer" };
+const wa = (item, car = "Pajero") =>
+  `https://wa.me/971554679211?text=${encodeURIComponent(`Hello Al Shihab, I need: ${item}. My ${car} year / engine: `)}`;
+const MAP =
+  "https://www.google.com/maps/search/?api=1&query=Al+Shihab+Used+Auto+Parts+Mussafah+M-23+Abu+Dhabi";
+
+const parts = [
+  ["abs-black", "ABS units", "Black type and with-switch type."],
+  ["booster", "Brake boosters", "Old model booster with master cylinder."],
+  ["p0", "Genuine engines", "6G72 3.0L, 6G74 3.5L and 6G75 3.8L."],
+  ["p1", "Transmissions", "Genuine used gearboxes, GCC spec."],
+  ["p2", "Shafts", "No. 388 and 390."],
+  ["p8", "Headlights", "Normal and xenon types."],
+];
+const models = [
+  ["v1", "2001 – 2006"],
+  ["v2", "2007 – 2014"],
+  ["v3", "2015 – 2022"],
+];
+const faqs = [
+  ["Are the parts new?", "No. We sell genuine, original used parts."],
+  [
+    "Which specification do you stock?",
+    "GCC specification Pajero, model years 2001 to 2022.",
+  ],
+  [
+    "How do I check a part fits?",
+    "WhatsApp us your model year, engine code and a photo of the old part.",
+  ],
+  [
+    "Do you supply in bulk?",
+    "Yes. We supply differential and ABS units wholesale, including for export to Africa, Pakistan and Bangladesh.",
+  ],
+];
+
+// Shared Tailwind + daisyUI class strings
+const SEC = "py-10 px-[max(5%,calc(50%_-_570px))]";
+const H1 =
+  "font-display font-bold leading-[1.1] text-[clamp(2.6rem,6vw,4.6rem)] mt-2 mb-4";
+const H2 =
+  "font-display font-bold leading-[1.1] text-[clamp(1.9rem,4vw,2.8rem)] mt-8 mb-[18px]";
+const H3 = "font-display font-bold leading-[1.1] text-[1.35rem] mt-2.5 mb-1";
+const BTN =
+  "btn h-auto min-h-0 rounded-sm border-0 px-5 py-[11px] text-[17px] font-semibold leading-[1.6] normal-case shadow-none";
+const RED = `${BTN} btn-primary mt-3.5 mr-2`;
+const GREEN = `${BTN} btn-accent mt-3.5 mr-2`;
+const LINE = `${BTN} mt-3.5 mr-2 border-2 !border-white bg-transparent text-white`;
+const GRID = "grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-[18px]";
+const CARD = "card rounded-md bg-white p-3.5 text-base-100";
+const CARDIMG = "h-[190px] w-full object-contain";
+const HERO =
+  "grid grid-cols-1 items-center gap-9 min-[761px]:grid-cols-[1fr_1.2fr]";
+const YARD = "h-[380px] w-full object-cover";
+
+const ICONS = {
+  map: FaMapMarkerAlt,
+  facebook: FaFacebookF,
+  instagram: FaInstagram,
+  whatsapp: FaWhatsapp,
+};
+const ICONBTN =
+  "btn btn-circle btn-accent size-7 md:size-8 border-0 shadow-none mr-2";
+function IconLink({ icon, label, href, ...rest }) {
+  const Icon = ICONS[icon];
+  return (
+    <a
+      className={ICONBTN}
+      href={href}
+      aria-label={label}
+      title={label}
+      {...rest}
+    >
+      <Icon className="size-4 md:size-5" aria-hidden="true" />
+    </a>
+  );
+}
+
+export default function Page() {
+  return (
+    <>
+      <header className="navbar sticky top-0 z-[2] min-h-0 justify-between gap-3 border-b-[3px] border-accent bg-base-100 px-[5%] py-2.5">
+        <a href="#top">
+          <img
+            src="/logo.svg"
+            alt="Al Shihab Used Auto Parts"
+            className="w-[145px] min-[761px]:w-[180px]"
+          />
+        </a>
+        <nav className="hidden gap-6 min-[761px]:flex">
+          <a href="#parts">Parts</a>
+          <a href="#patrol">Patrol pre-order</a>
+          <a href="#wholesale">Wholesale</a>
+          <a href="#visit">Visit</a>
+        </nav>
+        <a className={`${BTN} btn-primary`} href={CALL}>
+          Call 050 613 8798
+        </a>
+      </header>
+
+      <main id="top">
+        <section className={`${SEC} ${HERO}`}>
+          <div>
+            <p
+              lang="ar"
+              dir="rtl"
+              className="text-left text-[1.3rem] text-secondary"
+            >
+              الشهاب لقطع غيار السيارات المستعملة
+            </p>
+            <h1 className={H1}>Big stock of used Pajero parts in Mussafah</h1>
+            <p>
+              Genuine, original GCC-spec parts for 2001–2022 models with 6G72
+              (3.0L), 6G74 (3.5L) and 6G75 (3.8L) engines.
+            </p>
+            <a className={GREEN} href={wa("a Pajero part")} {...ext}>
+              Ask for a part on WhatsApp
+            </a>
+            <a className={LINE} href={CALL}>
+              Call the shop
+            </a>
+          </div>
+          <img
+            src="/img/shop.jpg"
+            alt="Al Shihab shop front in Mussafah"
+            className="w-full rounded-md"
+          />
+        </section>
+
+        <section className={SEC}>
+          <h2 className={H2}>Find your Pajero</h2>
+          <div className={GRID}>
+            {models.map(([img, years]) => (
+              <a
+                className={CARD}
+                key={img}
+                href={wa(`parts for Pajero ${years}`)}
+                {...ext}
+              >
+                <img
+                  src={`/img/${img}.jpg`}
+                  alt={`Pajero ${years}`}
+                  loading="lazy"
+                  className={CARDIMG}
+                />
+                <h3 className={H3}>{years}</h3>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <section
+          id="parts"
+          className={`${SEC} bg-neutral text-neutral-content`}
+        >
+          <h2 className={H2}>Six Pajero parts we focus on</h2>
+          <div className={GRID}>
+            {parts.map(([img, name, text]) => (
+              <article className={CARD} key={img}>
+                <img
+                  src={`/img/${img}.jpg`}
+                  alt={name}
+                  loading="lazy"
+                  className={CARDIMG}
+                />
+                <h3 className={H3}>{name}</h3>
+                <p>{text}</p>
+                <a className={`${RED} self-start`} href={wa(name)} {...ext}>
+                  Check availability
+                </a>
+              </article>
+            ))}
+          </div>
+          <p className="mt-[18px]">
+            Need another Pajero part? Send us a photo on{" "}
+            <a className="underline" href={wa("another Pajero part")} {...ext}>
+              WhatsApp
+            </a>
+            .
+          </p>
+        </section>
+
+        <section id="patrol" className={SEC}>
+          <h2 className={H2}>Nissan Patrol parts on pre-order</h2>
+          <div className={HERO}>
+            <img
+              src="/img/patrol.jpg"
+              alt="Nissan Patrol in the Al Shihab yard"
+              loading="lazy"
+              className="w-full rounded-md"
+            />
+            <div>
+              <p>
+                Looking for Patrol VTC or Super Safari parts? Pre-order and we
+                will confirm availability, condition and price before you pay.
+              </p>
+              <ul className="list-disc pl-6 mt-2">
+                <li>Engine and transmission parts</li>
+                <li>Body parts and lights</li>
+                <li>Seats and interior parts</li>
+              </ul>
+              <a
+                className={GREEN}
+                href={wa("a Nissan Patrol pre-order", "Patrol")}
+                {...ext}
+              >
+                Pre-order on WhatsApp
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section id="wholesale" className={`${SEC} bg-primary`}>
+          <h2 className={H2}>Wholesale differential and ABS units</h2>
+          <p>
+            Bulk quantities of used Mitsubishi Pajero differentials and ABS
+            units at wholesale prices, with export to Africa, Pakistan and
+            Bangladesh.
+          </p>
+          <a
+            className={GREEN}
+            href={wa(
+              "a wholesale quote (items, quantity, destination country)",
+            )}
+            {...ext}
+          >
+            Request a wholesale quote
+          </a>
+        </section>
+
+        <section className={SEC}>
+          <h2 className={H2}>Inside our yard</h2>
+          <div className={GRID}>
+            <img
+              src="/img/y1.jpg"
+              alt="Pajeros and parts in the Al Shihab yard"
+              loading="lazy"
+              className={YARD}
+            />
+            <img
+              src="/img/y3.jpg"
+              alt="Pajero being dismantled for parts"
+              loading="lazy"
+              className={YARD}
+            />
+          </div>
+          <h2 className={H2}>How to order</h2>
+          <ol className="list-decimal pl-[22px]">
+            <li>
+              Send your model year, engine code and a photo of the old part.
+            </li>
+            <li>We confirm availability and price.</li>
+            <li>
+              Collect from Mussafah, or discuss delivery and export with us.
+            </li>
+          </ol>
+          <h2 className={H2}>Common questions</h2>
+          {faqs.map(([q, a]) => (
+            <details key={q} className="border-b border-white/25 py-3">
+              <summary className="cursor-pointer font-semibold">{q}</summary>
+              <p>{a}</p>
+            </details>
+          ))}
+        </section>
+      </main>
+
+      <footer id="visit" className={`${SEC} border-t-[3px] border-accent `}>
+        <img src="/logo.svg" alt="" className="w-[200px]" />
+        <p>Plot 50, Mussafah M-23, Abu Dhabi, UAE. P.O. Box 91237</p>
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <span>
+            24/7 hotline{" "}
+            <a className="underline" href={CALL}>
+              050 613 8798
+            </a>
+          </span>
+          <span className="inline-flex items-center">
+            <IconLink
+              icon="whatsapp"
+              label="WhatsApp"
+              href={wa("a Pajero part")}
+              {...ext}
+            />
+            <a className="underline" href={wa("a Pajero part")} {...ext}>
+              055 467 9211
+            </a>
+          </span>
+        </p>
+        <p className="mt-3 flex">
+          <IconLink icon="map" label="Get directions" href={MAP} {...ext} />
+          <IconLink
+            icon="facebook"
+            label="Facebook"
+            href="https://www.facebook.com/profile.php?id=100090146112090"
+            {...ext}
+          />
+          <IconLink
+            icon="instagram"
+            label="Instagram"
+            href="https://www.instagram.com/alshihabauto/"
+            {...ext}
+          />
+        </p>
+        <small className="text-[80%]">
+          Independent used-parts seller. Not affiliated with Mitsubishi Motors
+          or Nissan.
+        </small>
+      </footer>
+      <a
+        className="btn btn-circle btn-accent fixed right-4 bottom-4 z-[3] size-10 md:size-12 border-0 shadow-[0_4px_14px_#0006]"
+        href={wa("a Pajero part")}
+        aria-label="Chat on WhatsApp"
+        title="Chat on WhatsApp"
+        {...ext}
+      >
+        <FaWhatsapp className="size-6 md:size-7" aria-hidden="true" />
+      </a>
+    </>
+  );
+}
