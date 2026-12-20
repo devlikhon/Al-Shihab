@@ -272,7 +272,14 @@ export default function Page() {
       </main>
 
       <footer id="visit" className={`${SEC} border-t-[3px] border-accent `}>
-        <img src="/logo.svg" alt="" className="w-[200px]" />
+        <a href="#top">
+          <img
+            src="/logo.svg"
+            alt="Al Shihab Used Auto Parts"
+            className="w-[200px]"
+          />
+        </a>
+
         <p>Plot 50, Mussafah M-23, Abu Dhabi, UAE. P.O. Box 91237</p>
         <p className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <span>
