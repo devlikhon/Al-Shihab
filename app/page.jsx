@@ -13,12 +13,24 @@ const MAP =
   "https://www.google.com/maps/search/?api=1&query=Al+Shihab+Used+Auto+Parts+Mussafah+M-23+Abu+Dhabi";
 
 const parts = [
-  ["abs-black", "ABS units", "Black type and with-switch type."],
+  [
+    "abs-new",
+    "ABS units",
+    "ABS – Pricing & Warranty",
+    [
+      "Price varies depending on the model, with or without a switch.",
+      "Minimum 7-day replacement warranty.",
+      "Replacement included under warranty.",
+      "Additional labour charges may apply.",
+    ],
+  ],
   ["booster", "Brake boosters", "Old model booster with master cylinder."],
   ["p0", "Genuine engines", "6G72 3.0L, 6G74 3.5L and 6G75 3.8L."],
   ["p1", "Transmissions", "Genuine used gearboxes, GCC spec."],
   ["p2", "Shafts", "No. 388 and 390."],
   ["p8", "Headlights", "Normal and xenon types."],
+  ["tyrecover", "Rear spare tyre cover", "Old and new model."],
+  ["fender", "Front fender", "LH and RH."],
 ];
 const models = [
   ["v1", "2001 – 2006"],
@@ -46,13 +58,13 @@ const SEC = "py-10 px-[max(5%,calc(50%_-_570px))]";
 const H1 =
   "font-display font-bold leading-[1.1] text-[clamp(2.6rem,6vw,4.6rem)] mt-2 mb-4";
 const H2 =
-  "font-display font-bold leading-[1.1] text-[clamp(1.9rem,4vw,2.8rem)] mt-8 mb-[18px]";
+  "font-display font-bold leading-[1.1] text-[clamp(1.9rem,4vw,2.8rem)] mb-[18px]";
 const H3 = "font-display font-bold leading-[1.1] text-[1.35rem] mt-2.5 mb-1";
 const BTN =
-  "btn h-auto min-h-0 rounded-sm border-0 px-5 py-[11px] text-[17px] font-semibold leading-[1.6] normal-case shadow-none";
-const RED = `${BTN} btn-primary mt-3.5 mr-2`;
-const GREEN = `${BTN} btn-accent mt-3.5 mr-2`;
-const LINE = `${BTN} mt-3.5 mr-2 border-2 !border-white bg-transparent text-white`;
+  "btn h-auto min-h-0 rounded-sm border-0 border-solid px-5 py-[11px] text-[17px] font-semibold leading-[1.6] normal-case shadow-none";
+const RED = `${BTN} btn-primary border-primary mt-3.5 mr-2`;
+const GREEN = `${BTN} btn-accent border-accent mt-3.5 mr-2`;
+const LINE = `${BTN} mt-3.5 mr-2 !border-white bg-transparent text-white`;
 const GRID = "grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-[18px]";
 const CARD = "card rounded-md bg-white p-3.5 text-base-100";
 const CARDIMG = "h-[190px] w-full object-contain";
@@ -67,7 +79,7 @@ const ICONS = {
   whatsapp: FaWhatsapp,
 };
 const ICONBTN =
-  "btn btn-circle btn-accent size-7 md:size-8 border-0 shadow-none mr-2";
+  "btn btn-circle btn-accent size-7 md:size-8 border-0 border-accent shadow-none mr-3";
 function IconLink({ icon, label, href, ...rest }) {
   const Icon = ICONS[icon];
   return (
@@ -86,21 +98,21 @@ function IconLink({ icon, label, href, ...rest }) {
 export default function Page() {
   return (
     <>
-      <header className="navbar sticky top-0 z-[2] min-h-0 justify-between gap-3 border-b-[3px] border-accent bg-base-100 px-[5%] py-2.5">
+      <header className="navbar sticky top-0 z-2 min-h-0 justify-between gap-3 border-b-[3px] border-accent bg-base-100 px-[5%] py-2.5">
         <a href="#top">
           <img
             src="/logo.svg"
             alt="Al Shihab Used Auto Parts"
-            className="w-[145px] min-[761px]:w-[180px]"
+            className="w-36.25 min-[761px]:w-45"
           />
         </a>
         <nav className="hidden gap-6 min-[761px]:flex">
           <a href="#parts">Parts</a>
-          <a href="#patrol">Patrol pre-order</a>
+          <a href="#patrol">Patrol parts</a>
           <a href="#wholesale">Wholesale</a>
           <a href="#visit">Visit</a>
         </nav>
-        <a className={`${BTN} btn-primary`} href={CALL}>
+        <a className={`${BTN} btn-primary border-primary`} href={CALL}>
           Call 050 613 8798
         </a>
       </header>
@@ -123,10 +135,11 @@ export default function Page() {
             <a className={GREEN} href={wa("a Pajero part")} {...ext}>
               Ask for a part on WhatsApp
             </a>
-            <a className={LINE} href={CALL}>
+            <a className={RED} href={CALL}>
               Call the shop
             </a>
           </div>
+
           <img
             src="/img/shop.jpg"
             alt="Al Shihab shop front in Mussafah"
@@ -160,9 +173,9 @@ export default function Page() {
           id="parts"
           className={`${SEC} bg-neutral text-neutral-content`}
         >
-          <h2 className={H2}>Six Pajero parts we focus on</h2>
+          <h2 className={H2}>Pajero parts we focus on</h2>
           <div className={GRID}>
-            {parts.map(([img, name, text]) => (
+            {parts.map(([img, name, text, points]) => (
               <article className={CARD} key={img}>
                 <img
                   src={`/img/${img}.jpg`}
@@ -172,13 +185,20 @@ export default function Page() {
                 />
                 <h3 className={H3}>{name}</h3>
                 <p>{text}</p>
+                {points && (
+                  <ul className="list-disc pl-5">
+                    {points.map((x) => (
+                      <li key={x}>{x}</li>
+                    ))}
+                  </ul>
+                )}
                 <a className={`${RED} self-start`} href={wa(name)} {...ext}>
                   Check availability
                 </a>
               </article>
             ))}
           </div>
-          <p className="mt-[18px]">
+          <p className="mt-4.5">
             Need another Pajero part? Send us a photo on{" "}
             <a className="underline" href={wa("another Pajero part")} {...ext}>
               WhatsApp
@@ -188,30 +208,35 @@ export default function Page() {
         </section>
 
         <section id="patrol" className={SEC}>
-          <h2 className={H2}>Nissan Patrol parts on pre-order</h2>
-          <div className={HERO}>
-            <img
-              src="/img/patrol.jpg"
-              alt="Nissan Patrol in the Al Shihab yard"
-              loading="lazy"
-              className="w-full rounded-md"
-            />
-            <div>
-              <p>
-                Looking for Patrol VTC or Super Safari parts? Pre-order and we
-                will confirm availability, condition and price before you pay.
-              </p>
-              <ul className="list-disc pl-6 mt-2">
-                <li>Engine and transmission parts</li>
-                <li>Body parts and lights</li>
-                <li>Seats and interior parts</li>
+          <h2 className={H2}>Nissan Patrol VTC | Super Safari</h2>
+          <div className="flex flex-col items-center gap-9 min-[761px]:flex-row">
+            <div className="grid w-full shrink-0 grid-cols-[1.56fr_0.66fr] gap-3 min-[761px]:w-202.5">
+              <img
+                src="/img/patrol-rear.jpg"
+                alt="Nissan Patrol Super Safari rear view"
+                loading="lazy"
+                className="h-auto w-full rounded-md"
+              />
+              <img
+                src="/img/patrol-cover.jpg"
+                alt="Super Safari rear spare tyre cover"
+                loading="lazy"
+                className="h-auto w-full rounded-md"
+              />
+            </div>
+            <div className="w-full">
+              <p>Multiple units in stock:</p>
+              <ul className="list-disc pl-8">
+                <li>Rear spare tyre covers</li>
+                <li>Front bumpers</li>
+                <li>Rear bumpers</li>
               </ul>
               <a
                 className={GREEN}
-                href={wa("a Nissan Patrol pre-order", "Patrol")}
+                href={wa("Nissan Patrol VTC / Super Safari parts", "Patrol")}
                 {...ext}
               >
-                Pre-order on WhatsApp
+                Ask about Patrol parts
               </a>
             </div>
           </div>
@@ -251,8 +276,8 @@ export default function Page() {
               className={YARD}
             />
           </div>
-          <h2 className={H2}>How to order</h2>
-          <ol className="list-decimal pl-[22px]">
+          <h2 className={`${H2} mt-8`}>How to order</h2>
+          <ol className="list-decimal pl-5">
             <li>
               Send your model year, engine code and a photo of the old part.
             </li>
@@ -261,7 +286,7 @@ export default function Page() {
               Collect from Mussafah, or discuss delivery and export with us.
             </li>
           </ol>
-          <h2 className={H2}>Common questions</h2>
+          <h2 className={`${H2} mt-8`}>Common questions</h2>
           {faqs.map(([q, a]) => (
             <details key={q} className="border-b border-white/25 py-3">
               <summary className="cursor-pointer font-semibold">{q}</summary>
@@ -271,12 +296,12 @@ export default function Page() {
         </section>
       </main>
 
-      <footer id="visit" className={`${SEC} border-t-[3px] border-accent `}>
+      <footer id="visit" className={`${SEC} border-t-[3px] border-accent`}>
         <a href="#top">
           <img
             src="/logo.svg"
             alt="Al Shihab Used Auto Parts"
-            className="w-[200px]"
+            className="w-50"
           />
         </a>
 
@@ -321,7 +346,7 @@ export default function Page() {
         </small>
       </footer>
       <a
-        className="btn btn-circle btn-accent fixed right-4 bottom-4 z-[3] size-10 md:size-12 border-0 shadow-[0_4px_14px_#0006]"
+        className="btn btn-circle btn-accent fixed right-4 bottom-4 z-3 size-10 md:size-12 border-0 border-accent shadow-[0_4px_14px_#0006]"
         href={wa("a Pajero part")}
         aria-label="Chat on WhatsApp"
         title="Chat on WhatsApp"
