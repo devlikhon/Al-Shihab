@@ -9,9 +9,21 @@ const CALL = "tel:+971506138798";
 const ext = { target: "_blank", rel: "noopener noreferrer" };
 const wa = (item, car = "Pajero") =>
   `https://wa.me/971554679211?text=${encodeURIComponent(`Hello Al Shihab, I need: ${item}. My ${car} year / engine: `)}`;
+const waCar = (name) =>
+  `https://wa.me/971554679211?text=${encodeURIComponent(`Hello Al Shihab, I am interested in: ${name}. Year / budget: `)}`;
 const MAP =
   "https://www.google.com/maps/search/?api=1&query=Al+Shihab+Used+Auto+Parts+Mussafah+M-23+Abu+Dhabi";
 
+const trading = [
+  ["car-kicks", "Nissan Kicks", "GCC specs"],
+  ["car-impala", "Chevrolet Impala", "US specs"],
+  ["car-charger", "Dodge Charger", "US specs"],
+  ["car-lexus-ls", "Lexus LS Series", "US specs"],
+  ["car-lexus570-2012", "Lexus 570 (2012)", "GCC specs"],
+  ["car-lexus570-new", "Lexus 570 (Newer)", "GCC specs"],
+  ["car-lc-pickup", "LC Series Pick Up", "GCC specs"],
+  ["car-altima", "Nissan Altima", "US specs"],
+];
 const parts = [
   [
     "abs-new",
@@ -110,6 +122,7 @@ export default function Page() {
           <a href="#parts">Parts</a>
           <a href="#patrol">Patrol parts</a>
           <a href="#wholesale">Wholesale</a>
+          <a href="#trading">Car trading</a>
           <a href="#visit">Visit</a>
         </nav>
         <a className={`${BTN} btn-primary border-primary`} href={CALL}>
@@ -209,8 +222,8 @@ export default function Page() {
 
         <section id="patrol" className={SEC}>
           <h2 className={H2}>Nissan Patrol VTC | Super Safari</h2>
-          <div className="flex flex-col items-center gap-9 min-[761px]:flex-row">
-            <div className="grid w-full shrink-0 grid-cols-[1.56fr_0.66fr] gap-3 min-[761px]:w-202.5">
+          <div className="flex flex-col items-start gap-9 min-[1200px]:flex-row min-[1200px]:items-center">
+            <div className="grid w-full lg:max-w-202.5 shrink-0 grid-cols-[1.56fr_0.66fr] gap-3">
               <img
                 src="/img/patrol-rear.jpg"
                 alt="Nissan Patrol Super Safari rear view"
@@ -294,6 +307,83 @@ export default function Page() {
             </details>
           ))}
         </section>
+
+        <section
+          id="trading"
+          className={`${SEC} bg-neutral text-neutral-content`}
+        >
+          <h2 className={H2}>What Al Shihab does</h2>
+          <p>
+            Al Shihab Used Auto Parts &amp; Trading, Mussafah M-23, Abu Dhabi.
+            Since 1990.
+          </p>
+          <div className={`${GRID} mt-4.5`}>
+            <article className={CARD}>
+              <h3 className={H3}>Used auto parts</h3>
+              <p>Engine, transmission, differential, ABS and body parts.</p>
+              <ul className="list-disc pl-5">
+                <li>Now focusing on Mitsubishi Pajero (2001–2022, GCC spec)</li>
+                <li>Next: Nissan Patrol (VTC)</li>
+                <li>Also Nativa (2005–2008) and Lexus</li>
+              </ul>
+              <a
+                className={`${RED} self-start`}
+                href={wa("a spare part")}
+                {...ext}
+              >
+                Ask for a part
+              </a>
+            </article>
+            <article className={CARD}>
+              <h3 className={H3}>Auto trading</h3>
+              <p>Buy, sell, import and on-demand vehicles.</p>
+              <ul className="list-disc pl-5">
+                <li>Tell us the model, year and budget</li>
+                <li>GCC and US specs on query</li>
+                <li>Direct or on-demand import</li>
+              </ul>
+              <a
+                className={`${RED} self-start`}
+                href={waCar("a vehicle (model, year, budget)")}
+                {...ext}
+              >
+                Ask about a car
+              </a>
+            </article>
+          </div>
+          <h2 className={`${H2} mt-8`}>
+            Trading &amp; sales (on demand / query)
+          </h2>
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-4.5">
+            {trading.map(([img, name, spec]) => (
+              <a className={CARD} key={img} href={waCar(name)} {...ext}>
+                <img
+                  src={`/img/${img}.jpg`}
+                  alt={name}
+                  loading="lazy"
+                  className="h-35 w-full object-contain"
+                />
+                <h3 className={H3}>{name}</h3>
+                <span
+                  className={`badge border-0 text-white ${spec.startsWith("GCC") ? "bg-primary" : "bg-base-100"}`}
+                >
+                  {spec}
+                </span>
+              </a>
+            ))}
+          </div>
+          <p className="mt-4.5">
+            Do not see your car? Message us on{" "}
+            <a
+              className="underline"
+              href={waCar("a vehicle (model, year, budget)")}
+              {...ext}
+            >
+              WhatsApp
+            </a>{" "}
+            and we will find it for you.
+          </p>
+        </section>
       </main>
 
       <footer id="visit" className={`${SEC} border-t-[3px] border-accent`}>
@@ -341,8 +431,8 @@ export default function Page() {
           />
         </p>
         <small className="text-[80%]">
-          Independent used-parts seller. Not affiliated with Mitsubishi Motors
-          or Nissan.
+          Independent used-parts seller and car trader. Not affiliated with
+          Mitsubishi Motors or Nissan.
         </small>
       </footer>
       <a
